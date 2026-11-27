@@ -206,7 +206,7 @@ let cur = "";       // yazılmakta olan tahmin
 let revealRow = -1; // az önce gönderilen satır (çevrilme animasyonu için)
 
 // Bağlantı durumu: boot = bağlanıyor, local = tek başına, online = çok oyunculu
-let mode = "boot"; let people = [];
+let mode = "boot"; let people = []; let offlineWhy = "";
 let db = null, serverRound = null, offset = 0, connected = false, onlineCount = 0;
 let phaseNow = "play", advancing = false, myName = "";
 const clientId = Math.random().toString(36).slice(2,10);
@@ -379,7 +379,8 @@ function renderOnline(){
 // Şu an oyunda olanların takma adları
 function renderPlayers(){
   const el = $("players");
-  if(mode!=="online" || !people.length){ el.innerHTML = ""; return; }
+  if(mode!=="online"){ el.innerHTML = (FIREBASE_CONFIG && offlineWhy) ? "⚠ "+esc(offlineWhy) : ""; return; }
+  if(!people.length){ el.innerHTML = ""; return; }
   const list = people.slice().sort((a,b)=>(a.id===clientId?-1:b.id===clientId?1:0)||a.n.localeCompare(b.n,"tr"));
   const shown = list.slice(0,8).map(p=> p.id===clientId ? '<b class="me">'+esc(p.n)+' (sen)</b>' : '<b>'+esc(p.n)+'</b>');
   const more = list.length>8 ? " +"+(list.length-8)+" kişi daha" : "";
@@ -547,7 +548,8 @@ async function startOnline(){
     db = firebase.database();
   }catch(e){
     console.warn(e);
-    if(mode==="boot") startLocal();
+    offlineWhy = "Firebase dosyası yüklenemedi (internet ya da ağ engeli olabilir).";
+    if(mode==="boot") startLocal(); else renderPlayers();
     return;
   }
   db.ref(".info/serverTimeOffset").on("value", s=>{ offset = s.val()||0; });
@@ -566,7 +568,14 @@ async function startOnline(){
     renderOnline(); renderPlayers();
   });
   const rr = db.ref("round");
-  rr.on("value", s=>onRound(s.val()));
+  rr.on("value", s=>onRound(s.val()), err=>{
+    console.warn(err);
+    offlineWhy = (err && /permission/i.test(String(err.code||err.message)))
+      ? "Veritabanı kuralları izin vermiyor. Firebase'de Rules sekmesini düzeltip Publish et."
+      : "Veritabanına erişilemedi: "+((err&&err.code)||"bilinmeyen hata");
+    renderPlayers();
+  });
+  setTimeout(()=>{ if(mode!=="online" && !offlineWhy){ offlineWhy = "Sunucudan yanıt gelmedi. databaseURL adresi ya da internet bağlantısı kontrol edilmeli."; renderPlayers(); } }, 8000);
   // Henüz tur yoksa ilkini oluştur
   // Önce sunucudaki gerçek değere bak; sadece gerçekten boşsa ilk turu oluştur.
   // (applyLocally=false: yerel tahmini değer ekrana yansımasın, yoksa yeni giren kişide sayaç sıfırlanır)
@@ -577,7 +586,7 @@ async function startOnline(){
 
 function startLocal(){
   mode = "local";
-  renderOnline();
+  renderOnline(); renderPlayers();
   setRound(Math.floor(Date.now()/SLOT));
   tick();
 }
