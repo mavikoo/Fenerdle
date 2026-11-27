@@ -81,6 +81,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 .online i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .online.live{color:var(--ink)}.online.live i{background:var(--ok);box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+#players{margin:-8px 0 14px;font-size:.85rem;color:var(--muted)}#players b{color:var(--ink)}#players .me{color:var(--yellow)}
 .banner{background:var(--surface);border:1px solid var(--yellow);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-weight:800}
 .banner.me{background:var(--ok);border-color:var(--ok);color:#06210f}
 #nick{position:fixed;inset:0;z-index:10;background:rgba(5,12,32,.85);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -101,6 +102,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   </h1>
   <p class="sub" id="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 1 dakikada yeni bir oyuncu gelir.</p>
   <p class="timer" id="timer"></p>
+  <div id="players"></div>
 
   <div class="bar"><span id="count">0/3 tahmin</span><span class="dots" id="dots" aria-hidden="true"></span></div>
 
@@ -204,7 +206,7 @@ let cur = "";       // yazılmakta olan tahmin
 let revealRow = -1; // az önce gönderilen satır (çevrilme animasyonu için)
 
 // Bağlantı durumu: boot = bağlanıyor, local = tek başına, online = çok oyunculu
-let mode = "boot";
+let mode = "boot"; let people = [];
 let db = null, serverRound = null, offset = 0, connected = false, onlineCount = 0;
 let phaseNow = "play", advancing = false, myName = "";
 const clientId = Math.random().toString(36).slice(2,10);
@@ -374,6 +376,16 @@ function renderOnline(){
   el.innerHTML = "<i></i>"+txt;
 }
 
+// Şu an oyunda olanların takma adları
+function renderPlayers(){
+  const el = $("players");
+  if(mode!=="online" || !people.length){ el.innerHTML = ""; return; }
+  const list = people.slice().sort((a,b)=>(a.id===clientId?-1:b.id===clientId?1:0)||a.n.localeCompare(b.n,"tr"));
+  const shown = list.slice(0,8).map(p=> p.id===clientId ? '<b class="me">'+esc(p.n)+' (sen)</b>' : '<b>'+esc(p.n)+'</b>');
+  const more = list.length>8 ? " +"+(list.length-8)+" kişi daha" : "";
+  el.innerHTML = (list.length>1 ? "Rakipler: " : "Oyundaki: ")+shown.join(", ")+more;
+}
+
 // Yarış duyurusu (tur bitince)
 function renderBanner(ph){
   const el = $("banner");
@@ -513,7 +525,7 @@ function claim(){
       const s = stats(); s.races = (s.races||0)+1; store.set("fenerdle-stats",s);
       renderEnd();
     }
-  });
+  }, false);
 }
 
 // Yeni tura geç: herkes dener, sunucu sadece birinin değişikliğini kabul eder
@@ -523,7 +535,7 @@ function advance(){
   db.ref("round").transaction(c=>{
     if(c && c.n===n) return {n:n+1, startedAt:firebase.database.ServerValue.TIMESTAMP};
     return;
-  });
+  }, ()=>{}, false);
 }
 
 async function startOnline(){
@@ -547,11 +559,20 @@ async function startOnline(){
     }
     renderOnline();
   });
-  db.ref("presence").on("value", s=>{ onlineCount = s.numChildren(); renderOnline(); });
+  db.ref("presence").on("value", s=>{
+    onlineCount = s.numChildren();
+    people = [];
+    s.forEach(c=>{ const v = c.val()||{}; people.push({id:c.key, n:v.n||"Biri"}); });
+    renderOnline(); renderPlayers();
+  });
   const rr = db.ref("round");
   rr.on("value", s=>onRound(s.val()));
   // Henüz tur yoksa ilkini oluştur
-  rr.transaction(c=> c===null ? {n:1, startedAt:firebase.database.ServerValue.TIMESTAMP} : undefined);
+  // Önce sunucudaki gerçek değere bak; sadece gerçekten boşsa ilk turu oluştur.
+  // (applyLocally=false: yerel tahmini değer ekrana yansımasın, yoksa yeni giren kişide sayaç sıfırlanır)
+  rr.once("value").then(s=>{
+    if(s.val()===null) rr.transaction(c=> c===null ? {n:1, startedAt:firebase.database.ServerValue.TIMESTAMP} : undefined, ()=>{}, false);
+  });
 }
 
 function startLocal(){
