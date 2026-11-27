@@ -99,7 +99,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <svg class="leaf" viewBox="2 5 36 39" aria-hidden="true"><path d="M20 43V18" stroke="#2fbf71" stroke-width="1.6" stroke-linecap="round" fill="none"/><g transform="translate(20 27) scale(.85)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(-58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(-68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g></svg>
     Fenerdle
   </h1>
-  <p class="sub" id="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 5 dakikada yeni bir oyuncu gelir.</p>
+  <p class="sub" id="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 1 dakikada yeni bir oyuncu gelir.</p>
   <p class="timer" id="timer"></p>
 
   <div class="bar"><span id="count">0/3 tahmin</span><span class="dots" id="dots" aria-hidden="true"></span></div>
@@ -165,8 +165,8 @@ const PLAYERS = SQUAD.split("\n").map(l=>l.trim()).filter(Boolean).map(line=>{
 const MAX = 3;          // tahmin hakkı
 const MAXLEN = 12;      // tek tahminde en fazla harf
 const HINT_AFTER = 2;   // kaç yanlış tahminden sonra ipucu açılsın
-const SLOT = 5*60*1000; // bir turun süresi (milisaniye): 5 dakika. Dakikayı buradan değiştir.
-const RESULT_MS = 6000; // çok oyunculu modda tur bitince sonucun gösterildiği süre
+const SLOT = 1*60*1000; // bir turun süresi (milisaniye): 1 dakika. Dakikayı buradan değiştir.
+const RESULT_MS = 12000; // çok oyunculu modda tur bitince sonucun gösterildiği süre
 
 // ÇOK OYUNCULU MOD (isteğe bağlı)
 // Firebase bilgilerini buraya yapıştırırsan online sayısı ve yarış çalışır.
@@ -184,7 +184,7 @@ const FIREBASE_CONFIG = {
   appId: "1:510723360021:web:7c3e506ba1e7fb7a94951c"
 };
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
-const SUB_ONLINE = "Her 5 dakikada yeni bir oyuncu gelir. Biri doğru bulursa tur hemen biter.";
+const SUB_ONLINE = "Her 1 dakikada yeni bir oyuncu gelir. Biri doğru bulursa tur hemen biter.";
 
 // Harfleri A-Z'ye indirger: ğ→G, ı/İ→I, ş→S, ç→C, ö→O, ü→U
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").toUpperCase().replace(/[^A-Z]/g,"");
@@ -333,16 +333,19 @@ function recordResult(){
   store.set("fenerdle-stats",s);
 }
 function renderEnd(){
-  if(!over()){ $("end").innerHTML=""; return; }
+  const roundEnded = mode==="online" && phaseNow!=="play";
+  if(!over() && !roundEnded){ $("end").innerHTML=""; return; }
   const s = stats();
   // Yarışta tur sürerken cevap, kaybedene açılmaz
   const reveal = won() || mode!=="online" || phaseNow!=="play";
   const title = won() ? "Bildin! "+guesses.length+"/"+MAX : (reveal ? "Cevap: "+esc(target.n) : "Hakların bitti");
   const para = reveal
-    ? esc(target.pos)+", "+target.age+" yaşında, forma no "+target.no+". "+(mode==="online"?"Yeni oyuncu tur bitince geliyor.":"Yeni oyuncu 5 dakikada bir geliyor.")
+    ? esc(target.pos)+", "+target.age+" yaşında, forma no "+target.no+". "+(mode==="online"?"Yeni oyuncu tur bitince geliyor.":"Yeni oyuncu 1 dakikada bir geliyor.")
     : "Cevap tur bitince açılır.";
   const races = (mode==="online"||s.races) ? '<div><b>'+(s.races||0)+'</b>yarış</div>' : "";
-  $("end").innerHTML = '<div class="end"><h2>'+title+'</h2><p>'+para+'</p>'+
+  const w = mode==="online" && serverRound ? serverRound.winner : null;
+  const wl = w ? '<p><b>🏆 Kazanan: '+esc(w.name||"Biri")+(w.id===clientId?" (sen)":"")+'</b></p>' : "";
+  $("end").innerHTML = '<div class="end"><h2>'+title+'</h2>'+wl+'<p>'+para+'</p>'+
     '<button class="btn" id="share" type="button">Sonucu kopyala</button>'+
     '<div class="stats"><div><b>'+s.played+'</b>oynanan</div><div><b>'+s.wins+'</b>kazanılan</div><div><b>'+s.streak+'</b>seri</div><div><b>'+s.best+'</b>en iyi seri</div>'+races+'</div></div>';
   $("share").onclick = share;
@@ -382,8 +385,8 @@ function renderBanner(ph){
       const next = ph.p==="result" ? " Yeni oyuncu "+sec+" sn sonra." : " Yeni oyuncu hazırlanıyor…";
       const w = serverRound.winner;
       if(w){
-        if(w.id===clientId){ cls = " me"; html = "Sen ilk buldun! Cevap: "+esc(target.n)+"."; }
-        else html = esc(w.name||"Biri")+(won()?" senden önce buldu: ":" ilk buldu: ")+esc(target.n)+".";
+        if(w.id===clientId){ cls = " me"; html = "🏆 <b>"+esc(myName)+"</b>, sen ilk buldun! Cevap: "+esc(target.n)+"."; }
+        else html = "🏆 <b>"+esc(w.name||"Biri")+"</b>"+(won()?" senden önce buldu: ":" ilk buldu: ")+esc(target.n)+".";
       }else html = "Süre doldu. Cevap: "+esc(target.n)+".";
       html += next;
     }
