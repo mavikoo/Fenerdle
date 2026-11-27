@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fenerdle</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Crect width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%230b1d4a%22/%3E%3Cg transform=%22translate(2 1)%22%3E%3Cpath d=%22M20 43V18%22 stroke=%22%232fbf71%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cg transform=%22translate(20 27) scale(.85)%22%3E%3Cpath fill=%22%232fbf71%22 d=%22M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z%22/%3E%3Cpath d=%22M0-1V-17%22 stroke=%22%230b6b36%22 stroke-width=%22.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22translate(20 31) rotate(-58) scale(.62)%22%3E%3Cpath fill=%22%232fbf71%22 d=%22M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z%22/%3E%3Cpath d=%22M0-1V-17%22 stroke=%22%230b6b36%22 stroke-width=%22.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22translate(20 31) rotate(58) scale(.62)%22%3E%3Cpath fill=%22%232fbf71%22 d=%22M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z%22/%3E%3Cpath d=%22M0-1V-17%22 stroke=%22%230b6b36%22 stroke-width=%22.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22translate(20 38) rotate(-68) scale(.72)%22%3E%3Cpath fill=%22%232fbf71%22 d=%22M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z%22/%3E%3Cpath d=%22M0-1V-17%22 stroke=%22%230b6b36%22 stroke-width=%22.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22translate(20 38) rotate(68) scale(.72)%22%3E%3Cpath fill=%22%232fbf71%22 d=%22M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z%22/%3E%3Cpath d=%22M0-1V-17%22 stroke=%22%230b6b36%22 stroke-width=%22.7%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1d4a;--surface:#122456;--ink:#f3f1de;--muted:#a9b4d4;--line:#2d417a;
+  --navy:#ffd500;--yellow:#ffd500;--ok:#2fbf71;--near:#e0a800;--miss:#1f3270;--missink:#f3f1de;
+  --keybg:#31478a;--keyink:#f3f1de;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:env(safe-area-inset-bottom,0px)}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,var(--yellow) 0 28px,#0b1a3a 28px 56px)}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+.brand{display:flex;align-items:center;gap:8px;font-size:1.35rem;line-height:1;margin:0 0 14px;font-weight:900;letter-spacing:-.01em}
+.leaf{width:1.5em;height:1.6em;flex:none}
+.sub{color:var(--muted);margin:0 0 6px;max-width:46ch}
+.timer{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:14px}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--miss);display:block}
+.dots i.on{background:var(--navy)}
+
+/* Tahta */
+#board{
+  --cols:6;--gaps:0;
+  --tw:min(52px, calc((min(100vw,640px) - 32px - var(--cols)*6px - var(--gaps)*14px) / var(--cols)));
+  margin:0 0 14px;
+}
+.brow{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.t{width:var(--tw);height:var(--tw);display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:900;font-size:calc(var(--tw) * .5)}
+.t.gap{margin-right:14px}
+.t.extra{border-style:dashed}
+.t.fill{border-color:var(--ink)}
+.t.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.t.near{background:var(--near);border-color:var(--near);color:#0b1a3a}
+.t.miss{background:var(--miss);border-color:var(--miss);color:var(--missink)}
+.t.flip{animation:flip .5s both}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+
+#msg{min-height:1.5em;text-align:center;font-weight:800;margin:0 0 10px}
+
+/* İpucu */
+.hints{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--surface)}
+.hints h2{margin:0 0 8px;font-size:1.05rem;font-weight:900}
+.hints dl{display:flex;gap:10px;margin:0}
+.hints div{flex:1;text-align:center;padding:8px 6px;border-radius:10px;background:var(--miss)}
+.hints dt{font-size:.8rem;color:var(--muted);font-weight:800}
+.hints dd{margin:2px 0 0;font-size:1.25rem;font-weight:900}
+
+/* Klavye */
+#kb{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.krow{display:flex;justify-content:center;gap:5px}
+.k{flex:1 1 0;max-width:46px;height:52px;border:1px solid transparent;border-radius:8px;background:var(--keybg);color:var(--keyink);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;padding:0;touch-action:manipulation}
+.k.wide{flex:1.7 1 0;max-width:80px;font-size:.8rem}
+.k.ok{background:var(--ok);color:#fff}
+.k.near{background:var(--near);color:#0b1a3a}
+.k.out{background:#fff;color:#b9b5a0;border-color:var(--line);cursor:not-allowed}
+.k:disabled{cursor:not-allowed}
+.k:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+.end{margin:0 0 14px;padding:20px;border-radius:16px;background:var(--navy);color:var(--bg)}
+.end h2{margin:0 0 6px;font-size:1.6rem;font-weight:900}
+.end p{margin:0 0 14px}
+.btn{font:inherit;font-weight:800;padding:12px 18px;border-radius:12px;border:0;background:var(--yellow);color:#0b1a3a;cursor:pointer}
+.end .btn{background:var(--bg);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stats{display:flex;gap:18px;margin-top:14px;font-size:.9rem}
+.stats b{font-size:1.4rem;display:block}
+.how{margin-top:30px;color:var(--muted);font-size:.9rem;max-width:56ch}
+.how b{color:var(--ink)}
+footer{margin-top:28px;color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.t.flip{animation:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<main>
+  <h1 class="brand">
+    <svg class="leaf" viewBox="2 5 36 39" aria-hidden="true"><path d="M20 43V18" stroke="#2fbf71" stroke-width="1.6" stroke-linecap="round" fill="none"/><g transform="translate(20 27) scale(.85)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(-58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(-68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g></svg>
+    Fenerdle
+  </h1>
+  <p class="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 5 dakikada yeni bir oyuncu gelir.</p>
+  <p class="timer" id="timer"></p>
+
+  <div class="bar"><span id="count">0/3 tahmin</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+
+  <div id="board" aria-label="Tahmin tahtası"></div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div id="hint"></div>
+  <div id="end"></div>
+  <div id="kb" aria-label="Klavye"></div>
+
+  <div class="how">
+    <p><b>Yeşil:</b> harf doğru yerde. <b>Sarı:</b> harf adda var ama yanlış yerde. <b>Gri:</b> harf adda yok. Adda olmayan harfler klavyede beyaza döner ve bir daha basılamaz. İki yanlış tahminden sonra tek bir ipucu açılır: oyuncunun mevkisi, yaşı ya da forma numarası.</p>
+  </div>
+  <footer>Taraftar yapımı, resmi bir proje değildir. Kulüple bağlantısı yoktur.</footer>
+</main>
+
+<script>
+// OYUNCU LİSTESİ: her satır "İsim - Mevki - Yaş - Forma no" biçiminde.
+// Yeni oyuncu eklemek için aşağıya yeni bir satır yaz. Forma numaraları benzersiz olmalı.
+// Mevki kodları: K kaleci, D defans, OS orta saha, F forvet, S santrafor
+const SQUAD = `
+Kerem - F - 28 - 7
+Muriqi - S - 32 - 19
+Greenwood - F - 25 - 11
+Kante - OS - 35 - 91
+Asensio - OS - 30 - 10
+Nene - F - 23 - 45
+Guendouzi - OS - 27 - 6
+Oguz - F - 26 - 70
+Ismail - OS - 27 - 5
+Mert Hakan - OS - 32 - 8
+Bartug - OS - 23 - 28
+Irfan Can - OS - 31 - 17
+Ake - D - 31 - 15
+Skriniar - D - 31 - 37
+Semedo - D - 33 - 27
+Oppong - D - 22 - 21
+Brown - D - 24 - 3
+Oosterwolde - D - 25 - 24
+Mert - D - 27 - 18
+Levent - D - 25 - 22
+Mimovic - D - 22 - 77
+Yigit Efe - D - 22 - 14
+Ederson - K - 33 - 31
+Mert - K - 37 - 34
+Tarik - K - 29 - 13
+`;
+
+const POSITIONS = {
+  K:{label:"Kaleci"}, D:{label:"Defans"}, OS:{label:"Orta saha"}, F:{label:"Forvet"}, S:{label:"Santrafor"}
+};
+
+const PLAYERS = SQUAD.split("\n").map(l=>l.trim()).filter(Boolean).map(line=>{
+  const p = line.split(/\s*-\s*/).map(s=>s.trim());
+  if(p.length!==4){ console.warn("Satır okunamadı:", line); return null; }
+  const pos = POSITIONS[p[1].toLocaleUpperCase("tr")] || {label:p[1]};
+  const no = parseInt(p[3],10);
+  return {id:String(no), n:p[0], pos:pos.label, age:parseInt(p[2],10), no:no};
+}).filter(p=>p && !isNaN(p.age) && !isNaN(p.no));
+
+const MAX = 3;          // tahmin hakkı
+const MAXLEN = 12;      // tek tahminde en fazla harf
+const HINT_AFTER = 2;   // kaç yanlış tahminden sonra ipucu açılsın
+// Oyuncu her 5 dakikada değişir (herkes için aynı zaman dilimi)
+const SLOT = 5*60*1000;
+const period = Math.floor(Date.now()/SLOT);
+const today = String(period);
+const target = PLAYERS[(period*7+3) % PLAYERS.length];
+// Son ipucu: her oyuncu için sabit, 0 mevki, 1 yaş, 2 forma no
+const HINT_KIND = (period*5+2) % 3;
+
+// Harfleri A-Z'ye indirger: ğ→G, ı/İ→I, ş→S, ç→C, ö→O, ü→U
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").toUpperCase().replace(/[^A-Z]/g,"");
+const TL = norm(target.n).split("");
+const GAPS = (()=>{ // iki kelimeli isimlerde boşluğun hangi harften sonra geldiği
+  const g = new Set(); let idx = 0;
+  for(const ch of target.n){ if(norm(ch)) idx++; else if(ch===" " && idx>0) g.add(idx-1); }
+  return g;
+})();
+const letterInName = c => TL.includes(c);
+
+let guesses = [];   // büyük harfli dizeler
+let cur = "";       // yazılmakta olan tahmin
+let revealRow = -1; // az önce gönderilen satır (çevrilme animasyonu için)
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function load(){
+  const s = store.get("fenerdle-slot-v1");
+  if(s && s.date===today && Array.isArray(s.guesses)) guesses = s.guesses.filter(g=>typeof g==="string").slice(0,MAX);
+}
+function save(){ store.set("fenerdle-slot-v1",{date:today,guesses}); }
+
+const won = () => guesses.length>0 && guesses[guesses.length-1]===TL.join("");
+const over = () => won() || guesses.length>=MAX;
+
+// Wordle kuralı: önce yeşiller, sonra kalan harf sayısına göre sarılar
+function mark(g){
+  const res = Array(g.length).fill("miss");
+  const left = {};
+  for(let i=0;i<TL.length;i++){ if(g[i]!==TL[i]) left[TL[i]] = (left[TL[i]]||0)+1; }
+  for(let i=0;i<g.length;i++){ if(i<TL.length && g[i]===TL[i]) res[i]="ok"; }
+  for(let i=0;i<g.length;i++){
+    if(res[i]==="ok") continue;
+    if(left[g[i]]>0){ res[i]="near"; left[g[i]]--; }
+  }
+  return res;
+}
+
+function tile(letter, cls, i, extra){
+  const c = ["t", cls||"", GAPS.has(i)?"gap":"", i>=TL.length?"extra":"", extra||""].filter(Boolean).join(" ");
+  return '<div class="'+c+'">'+(letter||"")+'</div>';
+}
+
+function renderBoard(){
+  const lens = guesses.map(g=>g.length).concat(cur.length, TL.length);
+  const cols = Math.max.apply(null, lens);
+  const gaps = [...GAPS].filter(i=>i<cols-1).length;
+  const b = $("board");
+  b.style.setProperty("--cols", cols);
+  b.style.setProperty("--gaps", gaps);
+  let html = "";
+  for(let r=0;r<MAX;r++){
+    let tiles = "";
+    if(r<guesses.length){
+      const g = guesses[r].split(""), m = mark(g);
+      tiles = g.map((ch,i)=>tile(ch, m[i], i, r===revealRow?"flip":"")).join("");
+    }else if(r===guesses.length && !over()){
+      const n = Math.max(TL.length, cur.length);
+      for(let i=0;i<n;i++) tiles += tile(cur[i]||"", cur[i]?"fill":"", i);
+    }else{
+      for(let i=0;i<TL.length;i++) tiles += tile("", "", i);
+    }
+    html += '<div class="brow">'+tiles+'</div>';
+  }
+  b.innerHTML = html;
+}
+
+function kbStates(){
+  const st = {};
+  guesses.forEach(g=>{
+    const m = mark(g.split(""));
+    g.split("").forEach((c,i)=>{
+      if(m[i]==="ok") st[c]="ok";
+      else if(m[i]==="near" && st[c]!=="ok") st[c]="near";
+    });
+  });
+  return st;
+}
+const ROWS = ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+function renderKeyboard(){
+  const st = kbStates(), done = over();
+  const key = c => {
+    const out = !letterInName(c) && guesses.some(g=>g.includes(c));
+    const cls = out ? "out" : (st[c]||"");
+    return '<button type="button" class="k '+cls+'" data-k="'+c+'" aria-label="'+c+(out?' (adda yok)':'')+'"'+((out||done)?' disabled':'')+'>'+c+'</button>';
+  };
+  const dis = done ? " disabled" : "";
+  $("kb").innerHTML =
+    '<div class="krow">'+ROWS[0].split("").map(key).join("")+'</div>'+
+    '<div class="krow">'+ROWS[1].split("").map(key).join("")+'</div>'+
+    '<div class="krow"><button type="button" class="k wide" data-k="ENTER"'+dis+'>Gönder</button>'+
+      ROWS[2].split("").map(key).join("")+
+      '<button type="button" class="k wide" data-k="DEL" aria-label="Sil"'+dis+'>Sil</button></div>';
+}
+
+function renderHint(){
+  const show = guesses.length>=HINT_AFTER && !over();
+  const hint = [["Mevki",target.pos],["Yaş",target.age],["Forma no",target.no]][HINT_KIND];
+  $("hint").innerHTML = show
+    ? '<div class="hints"><h2>İpucu</h2><dl><div><dt>'+hint[0]+'</dt><dd>'+hint[1]+'</dd></div></dl></div>'
+    : "";
+}
+
+function stats(){ return store.get("fenerdle-stats") || {played:0,wins:0,streak:0,best:0,last:""}; }
+function recordResult(){
+  const s = stats();
+  if(s.last===today) return;
+  s.played++; s.last=today;
+  if(won()){ s.wins++; s.streak++; s.best=Math.max(s.best,s.streak); } else s.streak=0;
+  store.set("fenerdle-stats",s);
+}
+function renderEnd(){
+  if(!over()){ $("end").innerHTML=""; return; }
+  const s = stats();
+  $("end").innerHTML = '<div class="end"><h2>'+(won()?"Bildin! "+guesses.length+"/"+MAX:"Bugünkü cevap: "+target.n)+'</h2>'+
+    '<p>'+target.pos+", "+target.age+" yaşında, forma no "+target.no+". Yeni oyuncu 5 dakikada bir geliyor.</p>"+
+    '<button class="btn" id="share" type="button">Sonucu kopyala</button>'+
+    '<div class="stats"><div><b>'+s.played+'</b>oynanan</div><div><b>'+s.wins+'</b>kazanılan</div><div><b>'+s.streak+'</b>seri</div><div><b>'+s.best+'</b>en iyi seri</div></div></div>';
+  $("share").onclick = share;
+}
+function share(){
+  const sq = {ok:"🟩",near:"🟨",miss:"⬜"};
+  const lines = guesses.map(g=>mark(g.split("")).map(x=>sq[x]).join("")).join("\n");
+  const label = new Date(period*SLOT).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  const text = "Fenerdle "+label+" "+(won()?guesses.length:"X")+"/"+MAX+"\n"+lines;
+  const b = $("share");
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>{b.textContent="Kopyalandı";}).catch(()=>{b.textContent="Kopyalanamadı";});
+}
+
+function setMsg(t){ $("msg").textContent = t||""; }
+function render(){
+  $("count").textContent = guesses.length+"/"+MAX+" tahmin";
+  $("dots").innerHTML = Array.from({length:MAX},(_,i)=>'<i class="'+(i<guesses.length?"on":"")+'"></i>').join("");
+  renderBoard(); renderKeyboard(); renderHint(); renderEnd();
+}
+
+// Girdi
+function typeLetter(c){
+  if(over()) return;
+  if(!c) return;
+  if(guesses.some(g=>g.includes(c)) && !letterInName(c)){ setMsg(c+" harfi adda yok."); return; }
+  if(cur.length>=MAXLEN){ setMsg("En fazla "+MAXLEN+" harf yazabilirsin."); return; }
+  setMsg(""); cur += c; render();
+}
+function del(){ if(over()||!cur) return; setMsg(""); cur = cur.slice(0,-1); render(); }
+function submit(){
+  if(over()) return;
+  if(!cur){ setMsg("Göndermek için en az bir harf yaz."); return; }
+  guesses.push(cur); revealRow = guesses.length-1; cur = "";
+  setMsg("");
+  if(over()) recordResult();
+  save(); render(); revealRow = -1;
+}
+
+$("kb").addEventListener("click",e=>{
+  const b = e.target.closest("button"); if(!b || b.disabled) return;
+  const k = b.dataset.k;
+  if(k==="ENTER") submit(); else if(k==="DEL") del(); else typeLetter(k);
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==="Enter"){ e.preventDefault(); submit(); }
+  else if(e.key==="Backspace"){ e.preventDefault(); del(); }
+  else if(e.key===" "){ e.preventDefault(); }
+  else if(e.key.length===1){
+    const c = norm(e.key);
+    if(c.length===1){ e.preventDefault(); typeLetter(c); }
+  }
+});
+
+// Süre dolunca yeni oyuncuya geç
+function tick(){
+  const left = (period+1)*SLOT - Date.now();
+  if(left<=0){ location.reload(); return; }
+  const sec = Math.ceil(left/1000);
+  $("timer").textContent = "Yeni oyuncuya "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" kaldı";
+}
+
+if(!PLAYERS.length){
+  $("board").textContent = "Oyuncu listesi boş. Dosyadaki SQUAD bölümüne oyuncu ekle.";
+}else{
+  load();
+  if(over()) recordResult();
+  render();
+  tick();
+  setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", tick);
+}
+</script>
+</body>
+</html>
