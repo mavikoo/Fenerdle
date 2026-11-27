@@ -77,21 +77,35 @@ main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
 .how b{color:var(--ink)}
 footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 @media (prefers-reduced-motion:reduce){.t.flip{animation:none}}
+.online{position:fixed;top:12px;right:12px;z-index:5;display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.online i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.online.live{color:var(--ink)}.online.live i{background:var(--ok);box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.banner{background:var(--surface);border:1px solid var(--yellow);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-weight:800}
+.banner.me{background:var(--ok);border-color:var(--ok);color:#06210f}
+#nick{position:fixed;inset:0;z-index:10;background:rgba(5,12,32,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+#nick[hidden]{display:none}
+#nick form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:340px;width:100%}
+#nick h2{margin:0 0 6px;font-size:1.1rem}#nick p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+#nick input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;margin-bottom:10px}
+#nick button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--yellow);color:#0b1d4a;font:inherit;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="stripe"></div>
+<div class="online" id="online"><i></i>…</div>
 <main>
   <h1 class="brand">
     <svg class="leaf" viewBox="2 5 36 39" aria-hidden="true"><path d="M20 43V18" stroke="#2fbf71" stroke-width="1.6" stroke-linecap="round" fill="none"/><g transform="translate(20 27) scale(.85)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(-58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 31) rotate(58) scale(.62)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(-68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g transform="translate(20 38) rotate(68) scale(.72)"><path fill="#2fbf71" d="M0 0C-2.5-2.5-4.4-5-3.8-7.8C-5.8-8.6-6-11.6-4.2-12.8C-5.4-14.8-4.4-17.8-2-19C-1-20.4-.6-21.6 0-22C.6-21.6 1-20.4 2-19C4.4-17.8 5.4-14.8 4.2-12.8C6-11.6 5.8-8.6 3.8-7.8C4.4-5 2.5-2.5 0 0Z"/><path d="M0-1V-17" stroke="#0b6b36" stroke-width=".7" stroke-linecap="round" fill="none"/></g></svg>
     Fenerdle
   </h1>
-  <p class="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 5 dakikada yeni bir oyuncu gelir.</p>
+  <p class="sub" id="sub">Futbolcuyu 3 tahminde bul. Kutu sayısı, adındaki harf sayısını gösterir. Her 5 dakikada yeni bir oyuncu gelir.</p>
   <p class="timer" id="timer"></p>
 
   <div class="bar"><span id="count">0/3 tahmin</span><span class="dots" id="dots" aria-hidden="true"></span></div>
 
   <div id="board" aria-label="Tahmin tahtası"></div>
+  <div id="banner"></div>
   <div id="msg" role="status" aria-live="polite"></div>
   <div id="hint"></div>
   <div id="end"></div>
@@ -102,6 +116,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   </div>
   <footer>Taraftar yapımı, resmi bir proje değildir. Kulüple bağlantısı yoktur.</footer>
 </main>
+<div id="nick" hidden><form id="nickForm"><h2>Takma adın</h2><p>Yarışta ilk bulursan herkes adını görecek.</p><input id="nickInput" maxlength="14" placeholder="Takma ad" autocomplete="off"><button type="submit">Başla</button></form></div>
 
 <script>
 // OYUNCU LİSTESİ: her satır "İsim - Mevki - Yaş - Forma no" biçiminde.
@@ -150,41 +165,80 @@ const PLAYERS = SQUAD.split("\n").map(l=>l.trim()).filter(Boolean).map(line=>{
 const MAX = 3;          // tahmin hakkı
 const MAXLEN = 12;      // tek tahminde en fazla harf
 const HINT_AFTER = 2;   // kaç yanlış tahminden sonra ipucu açılsın
-// Oyuncu her 5 dakikada değişir (herkes için aynı zaman dilimi)
-const SLOT = 5*60*1000;
-const period = Math.floor(Date.now()/SLOT);
-const today = String(period);
-const target = PLAYERS[(period*7+3) % PLAYERS.length];
-// Son ipucu: her oyuncu için sabit, 0 mevki, 1 yaş, 2 forma no
-const HINT_KIND = (period*5+2) % 3;
+const SLOT = 5*60*1000; // bir turun süresi (milisaniye): 5 dakika. Dakikayı buradan değiştir.
+const RESULT_MS = 6000; // çok oyunculu modda tur bitince sonucun gösterildiği süre
+
+// ÇOK OYUNCULU MOD (isteğe bağlı)
+// Firebase bilgilerini buraya yapıştırırsan online sayısı ve yarış çalışır.
+// null bırakırsan oyun tek başına oynanır.
+// Örnek:
+// const FIREBASE_CONFIG = {
+//   apiKey: "...", authDomain: "...", databaseURL: "https://...firebasedatabase.app",
+//   projectId: "...", appId: "..."
+// };
+const FIREBASE_CONFIG = null;
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const SUB_ONLINE = "Her 5 dakikada yeni bir oyuncu gelir. Biri doğru bulursa tur hemen biter.";
 
 // Harfleri A-Z'ye indirger: ğ→G, ı/İ→I, ş→S, ç→C, ö→O, ü→U
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").toUpperCase().replace(/[^A-Z]/g,"");
-const TL = norm(target.n).split("");
-const GAPS = (()=>{ // iki kelimeli isimlerde boşluğun hangi harften sonra geldiği
+// İki kelimeli isimlerde boşluğun hangi harften sonra geldiği
+const gapsOf = name => {
   const g = new Set(); let idx = 0;
-  for(const ch of target.n){ if(norm(ch)) idx++; else if(ch===" " && idx>0) g.add(idx-1); }
+  for(const ch of name){ if(norm(ch)) idx++; else if(ch===" " && idx>0) g.add(idx-1); }
   return g;
-})();
+};
+
+// O anki tur
+let roundId = 0, today = "", target = null, HINT_KIND = 0, TL = [], GAPS = new Set();
 const letterInName = c => TL.includes(c);
 
 let guesses = [];   // büyük harfli dizeler
 let cur = "";       // yazılmakta olan tahmin
 let revealRow = -1; // az önce gönderilen satır (çevrilme animasyonu için)
 
+// Bağlantı durumu: boot = bağlanıyor, local = tek başına, online = çok oyunculu
+let mode = "boot";
+let db = null, serverRound = null, offset = 0, connected = false, onlineCount = 0;
+let phaseNow = "play", advancing = false, myName = "";
+const clientId = Math.random().toString(36).slice(2,10);
+const serverNow = () => Date.now()+offset;
+
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = sec => Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
+
 function load(){
   const s = store.get("fenerdle-slot-v1");
-  if(s && s.date===today && Array.isArray(s.guesses)) guesses = s.guesses.filter(g=>typeof g==="string").slice(0,MAX);
+  if(s && s.date===today && Array.isArray(s.guesses) && Date.now()-(s.at||0) < 20*60*1000)
+    guesses = s.guesses.filter(g=>typeof g==="string").slice(0,MAX);
 }
-function save(){ store.set("fenerdle-slot-v1",{date:today,guesses}); }
+function save(){ store.set("fenerdle-slot-v1",{date:today,guesses,at:Date.now()}); }
 
 const won = () => guesses.length>0 && guesses[guesses.length-1]===TL.join("");
 const over = () => won() || guesses.length>=MAX;
+// Yarışta tur bittiyse (sonuç gösteriliyor) yeni tahmin yazılamaz
+const blocked = () => over() || (mode==="online" && phaseNow!=="play");
+
+// Yeni tur başlat
+function setRound(id){
+  roundId = id;
+  today = String(id);
+  target = PLAYERS[(id*7+3) % PLAYERS.length];
+  HINT_KIND = (id*5+2) % 3;   // 0 mevki, 1 yaş, 2 forma no
+  TL = norm(target.n).split("");
+  GAPS = gapsOf(target.n);
+  guesses = []; cur = ""; revealRow = -1;
+  phaseNow = "play"; advancing = false;
+  load();
+  if(over()) recordResult();
+  setMsg("");
+  render();
+}
 
 // Wordle kuralı: önce yeşiller, sonra kalan harf sayısına göre sarılar
 function mark(g){
@@ -241,7 +295,7 @@ function kbStates(){
 }
 const ROWS = ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
 function renderKeyboard(){
-  const st = kbStates(), done = over();
+  const st = kbStates(), done = blocked();
   const key = c => {
     const out = !letterInName(c) && guesses.some(g=>g.includes(c));
     const cls = out ? "out" : (st[c]||"");
@@ -264,7 +318,7 @@ function renderHint(){
     : "";
 }
 
-function stats(){ return store.get("fenerdle-stats") || {played:0,wins:0,streak:0,best:0,last:""}; }
+function stats(){ return store.get("fenerdle-stats") || {played:0,wins:0,streak:0,best:0,races:0,last:""}; }
 function recordResult(){
   const s = stats();
   if(s.last===today) return;
@@ -275,44 +329,88 @@ function recordResult(){
 function renderEnd(){
   if(!over()){ $("end").innerHTML=""; return; }
   const s = stats();
-  $("end").innerHTML = '<div class="end"><h2>'+(won()?"Bildin! "+guesses.length+"/"+MAX:"Bugünkü cevap: "+target.n)+'</h2>'+
-    '<p>'+target.pos+", "+target.age+" yaşında, forma no "+target.no+". Yeni oyuncu 5 dakikada bir geliyor.</p>"+
+  // Yarışta tur sürerken cevap, kaybedene açılmaz
+  const reveal = won() || mode!=="online" || phaseNow!=="play";
+  const title = won() ? "Bildin! "+guesses.length+"/"+MAX : (reveal ? "Cevap: "+esc(target.n) : "Hakların bitti");
+  const para = reveal
+    ? esc(target.pos)+", "+target.age+" yaşında, forma no "+target.no+". "+(mode==="online"?"Yeni oyuncu tur bitince geliyor.":"Yeni oyuncu 5 dakikada bir geliyor.")
+    : "Cevap tur bitince açılır.";
+  const races = (mode==="online"||s.races) ? '<div><b>'+(s.races||0)+'</b>yarış</div>' : "";
+  $("end").innerHTML = '<div class="end"><h2>'+title+'</h2><p>'+para+'</p>'+
     '<button class="btn" id="share" type="button">Sonucu kopyala</button>'+
-    '<div class="stats"><div><b>'+s.played+'</b>oynanan</div><div><b>'+s.wins+'</b>kazanılan</div><div><b>'+s.streak+'</b>seri</div><div><b>'+s.best+'</b>en iyi seri</div></div></div>';
+    '<div class="stats"><div><b>'+s.played+'</b>oynanan</div><div><b>'+s.wins+'</b>kazanılan</div><div><b>'+s.streak+'</b>seri</div><div><b>'+s.best+'</b>en iyi seri</div>'+races+'</div></div>';
   $("share").onclick = share;
 }
 function share(){
   const sq = {ok:"🟩",near:"🟨",miss:"⬜"};
   const lines = guesses.map(g=>mark(g.split("")).map(x=>sq[x]).join("")).join("\n");
-  const label = new Date(period*SLOT).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  const label = mode==="online" ? "Tur "+roundId : new Date(roundId*SLOT).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   const text = "Fenerdle "+label+" "+(won()?guesses.length:"X")+"/"+MAX+"\n"+lines;
   const b = $("share");
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>{b.textContent="Kopyalandı";}).catch(()=>{b.textContent="Kopyalanamadı";});
 }
 
 function setMsg(t){ $("msg").textContent = t||""; }
+
+// Sağ üstteki durum rozeti
+function renderOnline(){
+  const el = $("online");
+  let txt, live = false;
+  if(mode==="online"){
+    if(connected){ txt = Math.max(1,onlineCount)+" online"; live = true; }
+    else txt = "Bağlantı koptu";
+  }else if(mode==="boot") txt = "Bağlanıyor…";
+  else txt = FIREBASE_CONFIG ? "Çevrimdışı" : "Tek başına";
+  el.className = "online"+(live?" live":"");
+  el.innerHTML = "<i></i>"+txt;
+}
+
+// Yarış duyurusu (tur bitince)
+function renderBanner(ph){
+  const el = $("banner");
+  let html = "", cls = "";
+  if(mode==="online" && serverRound){
+    ph = ph || roundPhase();
+    if(ph.p!=="play"){
+      const sec = Math.ceil(ph.left/1000);
+      const next = ph.p==="result" ? " Yeni oyuncu "+sec+" sn sonra." : " Yeni oyuncu hazırlanıyor…";
+      const w = serverRound.winner;
+      if(w){
+        if(w.id===clientId){ cls = " me"; html = "Sen ilk buldun! Cevap: "+esc(target.n)+"."; }
+        else html = esc(w.name||"Biri")+(won()?" senden önce buldu: ":" ilk buldu: ")+esc(target.n)+".";
+      }else html = "Süre doldu. Cevap: "+esc(target.n)+".";
+      html += next;
+    }
+  }
+  if(el.dataset.h!==html+cls){
+    el.dataset.h = html+cls;
+    el.innerHTML = html ? '<div class="banner'+cls+'" role="status">'+html+'</div>' : "";
+  }
+}
+
 function render(){
   $("count").textContent = guesses.length+"/"+MAX+" tahmin";
   $("dots").innerHTML = Array.from({length:MAX},(_,i)=>'<i class="'+(i<guesses.length?"on":"")+'"></i>').join("");
-  renderBoard(); renderKeyboard(); renderHint(); renderEnd();
+  renderBoard(); renderKeyboard(); renderHint(); renderEnd(); renderBanner();
 }
 
 // Girdi
 function typeLetter(c){
-  if(over()) return;
+  if(blocked()) return;
   if(!c) return;
   if(guesses.some(g=>g.includes(c)) && !letterInName(c)){ setMsg(c+" harfi adda yok."); return; }
   if(cur.length>=MAXLEN){ setMsg("En fazla "+MAXLEN+" harf yazabilirsin."); return; }
   setMsg(""); cur += c; render();
 }
-function del(){ if(over()||!cur) return; setMsg(""); cur = cur.slice(0,-1); render(); }
+function del(){ if(blocked()||!cur) return; setMsg(""); cur = cur.slice(0,-1); render(); }
 function submit(){
-  if(over()) return;
+  if(blocked()) return;
   if(!cur){ setMsg("Göndermek için en az bir harf yaz."); return; }
   guesses.push(cur); revealRow = guesses.length-1; cur = "";
   setMsg("");
   if(over()) recordResult();
   save(); render(); revealRow = -1;
+  if(won() && mode==="online") claim();
 }
 
 $("kb").addEventListener("click",e=>{
@@ -322,6 +420,7 @@ $("kb").addEventListener("click",e=>{
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
 });
 document.addEventListener("keydown",e=>{
+  if(e.target && e.target.tagName==="INPUT") return;   // takma ad kutusunda yazarken oyunu tetikleme
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   if(e.key==="Enter"){ e.preventDefault(); submit(); }
   else if(e.key==="Backspace"){ e.preventDefault(); del(); }
@@ -332,24 +431,151 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-// Süre dolunca yeni oyuncuya geç
-function tick(){
-  const left = (period+1)*SLOT - Date.now();
-  if(left<=0){ location.reload(); return; }
-  const sec = Math.ceil(left/1000);
-  $("timer").textContent = "Yeni oyuncuya "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" kaldı";
+// ---------- Tur zamanlaması ----------
+// Çok oyunculu modda: play (tur sürüyor), result (sonuç gösteriliyor), advance (yeni tura geçilecek)
+function roundPhase(){
+  if(mode!=="online" || !serverRound) return {p:"play", left:0};
+  const r = serverRound, now = serverNow();
+  const start = typeof r.startedAt==="number" ? r.startedAt : now;
+  const endsAt = r.winner ? (typeof r.winner.at==="number" ? r.winner.at : now) : start+SLOT;
+  const nextAt = endsAt+RESULT_MS;
+  if(now<endsAt) return {p:"play", left:endsAt-now};
+  if(now<nextAt) return {p:"result", left:nextAt-now};
+  return {p:"advance", left:0};
 }
 
-if(!PLAYERS.length){
-  $("board").textContent = "Oyuncu listesi boş. Dosyadaki SQUAD bölümüne oyuncu ekle.";
-}else{
-  load();
-  if(over()) recordResult();
-  render();
-  tick();
-  setInterval(tick, 1000);
-  document.addEventListener("visibilitychange", tick);
+function tick(){
+  if(mode==="boot") return;
+  if(mode==="local"){
+    const id = Math.floor(Date.now()/SLOT);
+    if(id!==roundId) setRound(id);
+    const sec = Math.max(0, Math.ceil(((roundId+1)*SLOT-Date.now())/1000));
+    $("timer").textContent = "Yeni oyuncuya "+fmt(sec)+" kaldı";
+    return;
+  }
+  const ph = roundPhase();
+  if(ph.p!==phaseNow){ phaseNow = ph.p; render(); }
+  const sec = Math.max(0, Math.ceil(ph.left/1000));
+  $("timer").textContent = ph.p==="play" ? "Tur bitmesine "+fmt(sec)+" kaldı"
+    : (ph.p==="result" ? "Yeni oyuncuya "+sec+" sn" : "Yeni oyuncu hazırlanıyor…");
+  renderBanner(ph);
+  if(ph.p==="advance" && !advancing){
+    advancing = true;
+    advance();
+    setTimeout(()=>{ advancing = false; }, 2000);
+  }
 }
+
+// ---------- Çok oyunculu mod (Firebase) ----------
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = ()=>rej(new Error("yüklenemedi: "+src));
+    document.head.appendChild(s);
+  });
+}
+
+function onRound(r){
+  if(!r || typeof r.n!=="number") return;
+  serverRound = r;
+  if(mode!=="online"){
+    mode = "online";
+    $("sub").textContent = SUB_ONLINE;
+    renderOnline();
+    setRound(r.n);
+  }else if(r.n!==roundId){
+    setRound(r.n);
+  }else{
+    renderBanner();
+  }
+}
+
+// İlk bulan kazanır: sadece biri başarılı olur
+function claim(){
+  const n = roundId;
+  db.ref("round").transaction(c=>{
+    if(c && c.n===n && !c.winner){
+      c.winner = {id:clientId, name:myName, at:firebase.database.ServerValue.TIMESTAMP};
+      return c;
+    }
+    return;
+  }, (err, committed)=>{
+    if(committed){
+      const s = stats(); s.races = (s.races||0)+1; store.set("fenerdle-stats",s);
+      renderEnd();
+    }
+  });
+}
+
+// Yeni tura geç: herkes dener, sunucu sadece birinin değişikliğini kabul eder
+function advance(){
+  if(!serverRound) return;
+  const n = serverRound.n;
+  db.ref("round").transaction(c=>{
+    if(c && c.n===n) return {n:n+1, startedAt:firebase.database.ServerValue.TIMESTAMP};
+    return;
+  });
+}
+
+async function startOnline(){
+  setTimeout(()=>{ if(mode==="boot") startLocal(); }, 6000);   // 6 sn içinde bağlanamazsa tek başına devam
+  try{
+    await loadScript(SDK+"firebase-app-compat.js");
+    await loadScript(SDK+"firebase-database-compat.js");
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.database();
+  }catch(e){
+    console.warn(e);
+    if(mode==="boot") startLocal();
+    return;
+  }
+  db.ref(".info/serverTimeOffset").on("value", s=>{ offset = s.val()||0; });
+  db.ref(".info/connected").on("value", s=>{
+    connected = s.val()===true;
+    if(connected){
+      const me = db.ref("presence/"+clientId);
+      me.onDisconnect().remove().then(()=>me.set({n:myName, t:firebase.database.ServerValue.TIMESTAMP}));
+    }
+    renderOnline();
+  });
+  db.ref("presence").on("value", s=>{ onlineCount = s.numChildren(); renderOnline(); });
+  const rr = db.ref("round");
+  rr.on("value", s=>onRound(s.val()));
+  // Henüz tur yoksa ilkini oluştur
+  rr.transaction(c=> c===null ? {n:1, startedAt:firebase.database.ServerValue.TIMESTAMP} : undefined);
+}
+
+function startLocal(){
+  mode = "local";
+  renderOnline();
+  setRound(Math.floor(Date.now()/SLOT));
+  tick();
+}
+
+$("nickForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  let n = $("nickInput").value.trim().replace(/\s+/g," ").slice(0,14);
+  if(!n) n = "Kanarya "+Math.floor(1000+Math.random()*9000);
+  myName = n; store.set("fenerdle-name", n);
+  $("nick").hidden = true;
+  startOnline();
+});
+
+function init(){
+  if(!PLAYERS.length){
+    $("board").textContent = "Oyuncu listesi boş. Dosyadaki SQUAD bölümüne oyuncu ekle.";
+    return;
+  }
+  setInterval(tick, 250);
+  document.addEventListener("visibilitychange", tick);
+  if(!FIREBASE_CONFIG){ startLocal(); return; }
+  renderOnline();
+  $("board").textContent = "Bağlanıyor…";
+  const saved = store.get("fenerdle-name");
+  if(typeof saved==="string" && saved){ myName = saved; startOnline(); }
+  else{ $("nick").hidden = false; $("nickInput").focus(); }
+}
+init();
 </script>
 </body>
 </html>
